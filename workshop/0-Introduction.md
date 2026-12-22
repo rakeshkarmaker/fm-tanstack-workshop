@@ -118,3 +118,18 @@ Step 4: Set up your connection
 Step 5: Profit
 
 If you ever choose to update the database, you can sync the Drizzle schema and relations files with `npx drizzle-kit pull`
+
+## Notes
+
+- SPA applications like React / angular one aka reactive frameworks been great and are client driver or client routed.
+- In SPA we put all our state in JS and the whole app became reactive, but there were one tradeoff !
+- One Tradeoff or SPA is, when an user punches the URL to ur web app and hits enter, the initial render will always be an empty blank screen perhaps with a loading spinner on it, maybe some navigation or company logo.
+- Ultimely, one way or another, they need to get requested and loaded and the broswer has to parse and execute them.
+- Server rendering's initial render generates the full page so there is initial blank-screen problem or loading lags.
+- Tanstack has Isomorphic Loader. => They run both on the server or the broswer. means the loader can execute on the server (e.g., SSR / first hit) or in the browser (e.g., client-side navigation), depending on context.
+- This allows powerful client side features.
+- With Nextjs, its not possible as we cant simply load a deep components data directly that is broswer only.
+- Remix framework -> has client only and server only loaders. That means a loader in Remix that is loading 5 different pieces of data, it is not possible to use the loader to only refetch one of them. The loader must completely rerun or use Client side rendering but with initial loading delay
+- Tanstack: client's http req received -> loader runs and fetches data -> 5 min later client visits the site and now the loader runs on the client.
+- Now That means, if using react query from the loader, those 5 different data.
+- Fine grained data validation in tanstack.
