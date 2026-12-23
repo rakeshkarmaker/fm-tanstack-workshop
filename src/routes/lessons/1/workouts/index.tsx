@@ -6,9 +6,15 @@ import { useRef } from "react";
 // TODO: 6. Add a layout
 
 // TODO: 1. desscribe route structure / show off dev tools
+ 
 export const Route = createFileRoute("/lessons/1/workouts/")({
   component: RouteComponent,
   // TODO: 2. add search param
+  validateSearch: (searchParams: Record<string, unknown>) => {
+    return {
+      search: (searchParams.search as string)|| undefined,
+    }
+  }
 });
 
 function RouteComponent() {
@@ -34,6 +40,10 @@ function RouteComponent() {
           variant="outline"
           onClick={() => {
             // 4. TODO: Set search param
+            navigate({
+              to: "/lessons/1/workouts",
+              search: { search: searchRef.current!.value }
+            });
           }}
         >
           Search
@@ -44,7 +54,11 @@ function RouteComponent() {
           <span className="flex gap-2">
             <span>{workout.name}</span>
 
-            {/* 5. TODO: Link to workout (add ml-auto) */}
+            {/* 5. TODO: Link to workout (add ml-auto)  => Tanstack link is basically a hyperlink <a/> tag with special routing capabilities */}
+            {/* <Link to={"/lessons/1/workouts/" + workout.id} className="ml-auto"> */}
+            <Link to={"/lessons/1/workouts/$id"} params={{id: workout.id.toString()}} className="ml-auto">
+            </Link>
+
           </span>
         </div>
       ))}
